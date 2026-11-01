@@ -5,6 +5,5 @@ export const contactData = {
   email: "faycallahri999@gmail.com",
   linkedin: "https://www.linkedin.com/in/faycal-lahri-335b28248/",
   github: "https://github.com/Faycal-Lahri",
-  cvFrench: "/cv-fr.pdf",
-  cvEnglish: "/cv-en.pdf",
+  cv: "/cv.pdf",
 };

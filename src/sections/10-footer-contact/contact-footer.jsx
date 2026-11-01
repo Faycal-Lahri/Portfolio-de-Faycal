@@ -109,26 +109,18 @@ export function ContactFooter() {
             </div>
           </div>
 
-          {/* Col 4: Curriculum Vitae (FR & EN) */}
+          {/* Col 4: Curriculum Vitae */}
           <div className="flex flex-col">
             <span className="text-[11px] font-semibold text-muted-foreground/60 uppercase tracking-[0.22em] mb-3">
               Curriculum Vitae
             </span>
             <div className="flex flex-col space-y-2">
               <a
-                href={contactData.cvFrench}
-                download="CV_Faycal_Lahri_FR.pdf"
+                href={contactData.cv || contactData.cvFrench || "/cv.pdf"}
+                download="CV_Faycal_Lahri.pdf"
                 className="inline-flex items-center gap-1.5 text-[13px] font-medium text-foreground hover:text-muted-foreground transition-colors uppercase tracking-wider group"
               >
-                <span>Télécharger CV (FR)</span>
-                <ArrowDown className="w-3.5 h-3.5 opacity-50 group-hover:opacity-100 group-hover:translate-y-0.5 transition-all" />
-              </a>
-              <a
-                href={contactData.cvEnglish}
-                download="CV_Faycal_Lahri_EN.pdf"
-                className="inline-flex items-center gap-1.5 text-[13px] font-medium text-foreground hover:text-muted-foreground transition-colors uppercase tracking-wider group"
-              >
-                <span>Télécharger CV (EN)</span>
+                <span>Télécharger CV</span>
                 <ArrowDown className="w-3.5 h-3.5 opacity-50 group-hover:opacity-100 group-hover:translate-y-0.5 transition-all" />
               </a>
             </div>
