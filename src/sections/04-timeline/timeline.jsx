@@ -2,9 +2,12 @@
 
 import React, { useRef, useEffect } from 'react';
 import { motion, useScroll, useTransform, useSpring } from 'framer-motion';
-import { timelineData } from './timeline.data';
+import { getTimelineData } from './timeline.data';
+import { useLanguage } from '@/components/language-provider';
 
 export function Timeline() {
+  const { lang } = useLanguage();
+  const data = getTimelineData(lang);
   const containerRef = useRef(null);
 
   // Hide the global page scrollbar when inside the timeline section (desktop)
@@ -39,10 +42,10 @@ export function Timeline() {
   return (
     <div id="timeline" ref={containerRef} className="relative w-full bg-background text-foreground transition-colors duration-300">
       {/* 1. Mobile Format (< md): Clean, Native Vertical Flow (Zero clipping, zero next-section overlap) */}
-      <MobileTimeline milestones={timelineData.milestones} />
+      <MobileTimeline milestones={data.milestones} dateRange={data.dateRange} />
 
       {/* 2. Desktop Format (>= md): Pinned Horizontal Storyline with Single Continuous SVG Path */}
-      <DesktopTimeline containerRef={containerRef} milestones={timelineData.milestones} />
+      <DesktopTimeline containerRef={containerRef} milestones={data.milestones} dateRange={data.dateRange} />
     </div>
   );
 }
@@ -50,7 +53,7 @@ export function Timeline() {
 // -------------------------------------------------------------
 // MOBILE TIMELINE: Perfectly adapted to phone screens (320px - 767px)
 // -------------------------------------------------------------
-function MobileTimeline({ milestones }) {
+function MobileTimeline({ milestones, dateRange }) {
   const mobileRef = useRef(null);
   const { scrollYProgress } = useScroll({
     target: mobileRef,
@@ -75,7 +78,7 @@ function MobileTimeline({ milestones }) {
         <div className="flex items-center space-x-2 mt-3">
           <span className="w-2 h-2 rounded-full bg-[#ff5500]" />
           <span className="text-xs font-mono text-zinc-500 font-medium">
-            {timelineData.dateRange}
+            {dateRange}
           </span>
         </div>
       </div>
@@ -146,7 +149,7 @@ function MobileTimeline({ milestones }) {
 // -------------------------------------------------------------
 // DESKTOP TIMELINE: Pinned Horizontal Storyline (>= 768px)
 // -------------------------------------------------------------
-function DesktopTimeline({ containerRef, milestones }) {
+function DesktopTimeline({ containerRef, milestones, dateRange }) {
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ['start start', 'end end'],
@@ -266,7 +269,7 @@ function DesktopTimeline({ containerRef, milestones }) {
                   transform: 'translateX(-50%)',
                 }}
               >
-                {timelineData.dateRange}
+                {dateRange}
               </span>
 
               {/* Milestone HTML Text Blocks: Generous clearance from both horizontal & vertical lines */}

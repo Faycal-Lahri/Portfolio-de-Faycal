@@ -4,8 +4,10 @@ import { useState } from 'react';
 import { Copy, Check, ArrowUpRight, ArrowDown, ArrowUp } from 'lucide-react';
 import { contactData } from './contact.data';
 import { DotMatrixText } from './dot-matrix-text';
+import { useLanguage } from '@/components/language-provider';
 
 export function ContactFooter() {
+  const { lang } = useLanguage();
   const [copied, setCopied] = useState(false);
 
   const handleCopyEmail = (e) => {
@@ -43,7 +45,7 @@ export function ContactFooter() {
                 © {contactData.year} • {contactData.location}
               </span>
               <span className="text-[11px] text-muted-foreground/60 uppercase tracking-widest pt-0.5">
-                Stage PFE 2027 • Ingénierie
+                {lang === 'fr' ? 'Stage PFE 2027 • Ingénierie' : '2027 PFE Internship • Software Engineering'}
               </span>
             </div>
           </div>
@@ -85,7 +87,7 @@ export function ContactFooter() {
           {/* Col 3: Networks & Profiles */}
           <div className="flex flex-col">
             <span className="text-[11px] font-semibold text-muted-foreground/60 uppercase tracking-[0.22em] mb-3">
-              Réseaux
+              {lang === 'fr' ? 'Réseaux' : 'Socials'}
             </span>
             <div className="flex flex-col space-y-2">
               <a
@@ -120,7 +122,7 @@ export function ContactFooter() {
                 download="CV_Faycal_Lahri.pdf"
                 className="inline-flex items-center gap-1.5 text-[13px] font-medium text-foreground hover:text-muted-foreground transition-colors uppercase tracking-wider group"
               >
-                <span>Télécharger CV</span>
+                <span>{lang === 'fr' ? 'Télécharger CV' : 'Download Resume'}</span>
                 <ArrowDown className="w-3.5 h-3.5 opacity-50 group-hover:opacity-100 group-hover:translate-y-0.5 transition-all" />
               </a>
             </div>
@@ -135,7 +137,7 @@ export function ContactFooter() {
             onClick={scrollToTop}
             className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-muted-foreground/70 hover:text-foreground transition-colors group cursor-pointer"
           >
-            <span>Retour en haut</span>
+            <span>{lang === 'fr' ? 'Retour en haut' : 'Back to top'}</span>
             <ArrowUp className="w-3.5 h-3.5 group-hover:-translate-y-0.5 transition-transform" />
           </button>
         </div>

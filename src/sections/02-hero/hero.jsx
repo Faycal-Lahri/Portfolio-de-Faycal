@@ -2,8 +2,10 @@
 
 import React, { useState } from 'react';
 import { motion, AnimatePresence, useScroll, useMotionValueEvent } from 'framer-motion';
+import { useLanguage } from '@/components/language-provider';
 
 export function Hero() {
+  const { lang } = useLanguage();
   const { scrollY } = useScroll();
   const [showAutomating, setShowAutomating] = useState(false);
 
@@ -61,10 +63,14 @@ export function Hero() {
             className="order-3 lg:order-1 lg:col-span-3 flex flex-col justify-end text-left space-y-4 max-w-[360px] xl:max-w-[400px]"
           >
             <p className="text-[15px] sm:text-base lg:text-[17px] text-muted-foreground leading-relaxed font-normal">
-              Étudiant ingénieur à l'IGA Casablanca, filière Développement Logiciel et Technologies de l'Information, orienté full-stack, intelligence artificielle et automatisation.
+              {lang === 'fr'
+                ? "Étudiant ingénieur à l'IGA Casablanca, filière Développement Logiciel et Technologies de l'Information, orienté full-stack, intelligence artificielle et automatisation."
+                : "Software Engineering student at IGA Casablanca, specializing in Software Development & Information Technology, focused on full-stack engineering, artificial intelligence, and automation."}
             </p>
             <p className="text-xs sm:text-sm lg:text-[15px] text-muted-foreground/90 font-medium">
-              En recherche active d'un stage PFE de 6 mois à partir de février/mars 2027.
+              {lang === 'fr'
+                ? "En recherche active d'un stage PFE de 6 mois à partir de février/mars 2027."
+                : "Actively seeking a 6-month final-year (PFE) internship starting February/March 2027."}
             </p>
 
             <div className="pt-2">
@@ -73,7 +79,7 @@ export function Hero() {
                 onClick={handleScrollToProfile}
                 className="group inline-block text-base sm:text-lg font-bold text-foreground tracking-tight border-b-2 border-foreground pb-0.5 hover:opacity-75 transition-all cursor-pointer"
               >
-                Read More
+                {lang === 'fr' ? 'En savoir plus' : 'Read More'}
               </a>
             </div>
           </motion.div>

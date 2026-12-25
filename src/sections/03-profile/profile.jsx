@@ -3,6 +3,7 @@
 import React, { useEffect, useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
 import { useTheme } from 'next-themes';
+import { useLanguage } from '@/components/language-provider';
 
 // Animated Grid Background matching Image 4
 // - White & Grey if Dark Mode ("mode sombre")
@@ -137,15 +138,23 @@ function AnimatedGridBackground() {
 }
 
 export function Profile() {
+  const { lang } = useLanguage();
   const containerRef = useRef(null);
   const isInView = useInView(containerRef, { once: true, margin: '-60px' });
 
-  const stats = [
-    { value: '7+', label: 'Projets réalisés', sub: 'Full-Stack & IA' },
-    { value: '8+', label: 'Certifications', sub: 'Accréditations vérifiables' },
-    { value: '4', label: 'Expériences & stages', sub: 'DXC, Eurafric...' },
-    { value: '1', label: 'Club fondé', sub: 'IGA CodeX' },
-  ];
+  const stats = lang === 'fr'
+    ? [
+        { value: '7+', label: 'Projets réalisés', sub: 'Full-Stack & IA' },
+        { value: '8+', label: 'Certifications', sub: 'Accréditations vérifiables' },
+        { value: '4', label: 'Expériences & stages', sub: 'DXC, Eurafric...' },
+        { value: '1', label: 'Club fondé', sub: 'IGA CodeX' },
+      ]
+    : [
+        { value: '7+', label: 'Completed projects', sub: 'Full-Stack & AI' },
+        { value: '8+', label: 'Certifications', sub: 'Verified credentials' },
+        { value: '4', label: 'Experiences & internships', sub: 'DXC, Eurafric...' },
+        { value: '1', label: 'Tech club founded', sub: 'IGA CodeX' },
+      ];
 
   return (
     <section
@@ -165,7 +174,7 @@ export function Profile() {
           transition={{ duration: 0.6, delay: 0.1 }}
           className="text-4xl sm:text-5xl lg:text-6xl font-black text-foreground tracking-tighter leading-none"
         >
-          Profil.
+          {lang === 'fr' ? 'Profil.' : 'Profile.'}
         </motion.h2>
       </div>
 
@@ -180,19 +189,38 @@ export function Profile() {
           className="lg:col-span-7 flex flex-col space-y-4 text-left p-6 sm:p-8 rounded-2xl bg-white/90 dark:bg-zinc-950/85 backdrop-blur-2xl border border-black/10 dark:border-white/15 shadow-xl dark:shadow-2xl"
         >
           <p className="text-base sm:text-lg lg:text-[19px] font-semibold text-zinc-900 dark:text-white leading-relaxed">
-            Je suis étudiant ingénieur en informatique à l’IGA Casablanca, passionné par le développement full-stack, l’intelligence artificielle appliquée et l’automatisation des processus.
+            {lang === 'fr'
+              ? "Je suis étudiant ingénieur en informatique à l’IGA Casablanca, passionné par le développement full-stack, l’intelligence artificielle appliquée et l’automatisation des processus."
+              : "I am a Software Engineering student at IGA Casablanca, passionate about full-stack development, applied artificial intelligence, and process automation."}
           </p>
 
           <p className="text-sm sm:text-base text-zinc-700 dark:text-zinc-200 leading-relaxed">
-            Grâce à mes expériences chez <strong className="text-zinc-950 dark:text-white font-bold">DXC Technology Morocco</strong> et <strong className="text-zinc-950 dark:text-white font-bold">Eurafric Information</strong>, j’ai travaillé sur des solutions concrètes combinant développement web, intégration d’API, sécurité et automatisation (assistant intelligent IA, plateforme de gestion des stages, console Backoffice OPV).
+            {lang === 'fr' ? (
+              <>
+                Grâce à mes expériences chez <strong className="text-zinc-950 dark:text-white font-bold">DXC Technology Morocco</strong> et <strong className="text-zinc-950 dark:text-white font-bold">Eurafric Information</strong>, j’ai travaillé sur des solutions concrètes combinant développement web, intégration d’API, sécurité et automatisation (assistant intelligent IA, plateforme de gestion des stages, console Backoffice OPV).
+              </>
+            ) : (
+              <>
+                Through my experiences at <strong className="text-zinc-950 dark:text-white font-bold">DXC Technology Morocco</strong> and <strong className="text-zinc-950 dark:text-white font-bold">Eurafric Information</strong>, I worked on real-world solutions combining web development, API integration, security, and automation (AI academic assistant, internship management platform, OPV Backoffice console).
+              </>
+            )}
           </p>
 
           <p className="text-sm sm:text-base text-zinc-700 dark:text-zinc-200 leading-relaxed">
-            J’utilise notamment <span className="font-mono text-xs font-semibold text-zinc-900 dark:text-white bg-zinc-100 dark:bg-white/15 px-2 py-0.5 rounded-md border border-zinc-300 dark:border-white/20 inline-block mx-0.5">Java</span>, <span className="font-mono text-xs font-semibold text-zinc-900 dark:text-white bg-zinc-100 dark:bg-white/15 px-2 py-0.5 rounded-md border border-zinc-300 dark:border-white/20 inline-block mx-0.5">React</span>, <span className="font-mono text-xs font-semibold text-zinc-900 dark:text-white bg-zinc-100 dark:bg-white/15 px-2 py-0.5 rounded-md border border-zinc-300 dark:border-white/20 inline-block mx-0.5">Spring Boot</span>, <span className="font-mono text-xs font-semibold text-zinc-900 dark:text-white bg-zinc-100 dark:bg-white/15 px-2 py-0.5 rounded-md border border-zinc-300 dark:border-white/20 inline-block mx-0.5">Laravel</span>, <span className="font-mono text-xs font-semibold text-zinc-900 dark:text-white bg-zinc-100 dark:bg-white/15 px-2 py-0.5 rounded-md border border-zinc-300 dark:border-white/20 inline-block mx-0.5">MySQL</span> et <span className="font-mono text-xs font-semibold text-zinc-900 dark:text-white bg-zinc-100 dark:bg-white/15 px-2 py-0.5 rounded-md border border-zinc-300 dark:border-white/20 inline-block mx-0.5">n8n</span> pour créer des solutions numériques utiles et robustes.
+            {lang === 'fr' ? (
+              <>
+                J’utilise notamment <span className="font-mono text-xs font-semibold text-zinc-900 dark:text-white bg-zinc-100 dark:bg-white/15 px-2 py-0.5 rounded-md border border-zinc-300 dark:border-white/20 inline-block mx-0.5">Java</span>, <span className="font-mono text-xs font-semibold text-zinc-900 dark:text-white bg-zinc-100 dark:bg-white/15 px-2 py-0.5 rounded-md border border-zinc-300 dark:border-white/20 inline-block mx-0.5">React</span>, <span className="font-mono text-xs font-semibold text-zinc-900 dark:text-white bg-zinc-100 dark:bg-white/15 px-2 py-0.5 rounded-md border border-zinc-300 dark:border-white/20 inline-block mx-0.5">Spring Boot</span>, <span className="font-mono text-xs font-semibold text-zinc-900 dark:text-white bg-zinc-100 dark:bg-white/15 px-2 py-0.5 rounded-md border border-zinc-300 dark:border-white/20 inline-block mx-0.5">Laravel</span>, <span className="font-mono text-xs font-semibold text-zinc-900 dark:text-white bg-zinc-100 dark:bg-white/15 px-2 py-0.5 rounded-md border border-zinc-300 dark:border-white/20 inline-block mx-0.5">MySQL</span> et <span className="font-mono text-xs font-semibold text-zinc-900 dark:text-white bg-zinc-100 dark:bg-white/15 px-2 py-0.5 rounded-md border border-zinc-300 dark:border-white/20 inline-block mx-0.5">n8n</span> pour créer des solutions numériques utiles et robustes.
+              </>
+            ) : (
+              <>
+                I primarily work with <span className="font-mono text-xs font-semibold text-zinc-900 dark:text-white bg-zinc-100 dark:bg-white/15 px-2 py-0.5 rounded-md border border-zinc-300 dark:border-white/20 inline-block mx-0.5">Java</span>, <span className="font-mono text-xs font-semibold text-zinc-900 dark:text-white bg-zinc-100 dark:bg-white/15 px-2 py-0.5 rounded-md border border-zinc-300 dark:border-white/20 inline-block mx-0.5">React</span>, <span className="font-mono text-xs font-semibold text-zinc-900 dark:text-white bg-zinc-100 dark:bg-white/15 px-2 py-0.5 rounded-md border border-zinc-300 dark:border-white/20 inline-block mx-0.5">Spring Boot</span>, <span className="font-mono text-xs font-semibold text-zinc-900 dark:text-white bg-zinc-100 dark:bg-white/15 px-2 py-0.5 rounded-md border border-zinc-300 dark:border-white/20 inline-block mx-0.5">Laravel</span>, <span className="font-mono text-xs font-semibold text-zinc-900 dark:text-white bg-zinc-100 dark:bg-white/15 px-2 py-0.5 rounded-md border border-zinc-300 dark:border-white/20 inline-block mx-0.5">MySQL</span>, and <span className="font-mono text-xs font-semibold text-zinc-900 dark:text-white bg-zinc-100 dark:bg-white/15 px-2 py-0.5 rounded-md border border-zinc-300 dark:border-white/20 inline-block mx-0.5">n8n</span> to build useful and robust digital solutions.
+              </>
+            )}
           </p>
 
           <div className="pt-3 border-t border-zinc-200 dark:border-white/15 text-xs sm:text-sm text-zinc-600 dark:text-zinc-300">
-            Fondateur du club <span className="font-bold text-zinc-900 dark:text-white">IGA CodeX</span>
+            {lang === 'fr' ? 'Fondateur du club ' : 'Founder of '}
+            <span className="font-bold text-zinc-900 dark:text-white">IGA CodeX</span>
           </div>
         </motion.div>
 

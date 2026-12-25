@@ -1,7 +1,11 @@
-export const certificationsData = {
-  title: "Certifications.",
-  subtitle: "Accréditations professionnelles et spécialisations en IA, Cloud, Cybersécurité & Agilité",
-  certifications: [
+export function getCertificationsData(lang = "fr") {
+  const isFr = lang === "fr";
+  return {
+    title: "Certifications.",
+    subtitle: isFr
+      ? "Accréditations professionnelles et spécialisations en IA, Cloud, Cybersécurité & Agilité"
+      : "Professional credentials and specializations in AI, Cloud, Cybersecurity & Agile",
+    certifications: [
     {
       id: "claude-cowork",
       title: "Introduction to Claude Cowork",
@@ -110,5 +114,8 @@ export const certificationsData = {
       credentialId: "7d99c2ea15de",
       url: "https://www.linkedin.com/learning/certificates/7d99c2ea15de9efe02bea2bebbc9a36d585a0d2ed31d2b7738c0da4c08df16bb?contentTrackingId=%2Bf4DNwGGQKK847X4RhxvdQ%3D%3D&viewName=premium-nav-upsell-text&upsellOrderOrigin=Tracking%3Av1%3Apremium_nav_upsell_text%3ANav%3AIn-Product",
     },
-  ],
-};
+    ],
+  };
+}
+
+export const certificationsData = getCertificationsData("fr");

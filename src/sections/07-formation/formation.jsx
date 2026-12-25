@@ -2,10 +2,13 @@
 
 import React from 'react';
 import { motion } from 'framer-motion';
-import { formationData } from './formation.data';
+import { getFormationData } from './formation.data';
 import { GridPulse } from '@/components/ui/grid-pulse';
+import { useLanguage } from '@/components/language-provider';
 
 export function Formation() {
+  const { lang } = useLanguage();
+  const formationData = getFormationData(lang);
   return (
     <section
       id="formation"

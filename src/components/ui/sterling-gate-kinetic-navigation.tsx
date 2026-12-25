@@ -4,17 +4,19 @@ import React, { useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, ArrowUpRight } from "lucide-react";
 import { ThemeToggle } from "./theme-toggle";
+import { LanguageToggle } from "./language-toggle";
+import { useLanguage } from "@/components/language-provider";
 
 const portfolioNavItems = [
-  { name: "Aperçu", href: "#hero", num: "01", tag: "Introduction" },
-  { name: "Profil", href: "#profile", num: "02", tag: "À propos" },
-  { name: "Parcours", href: "#timeline", num: "03", tag: "Évolution" },
-  { name: "Expériences", href: "#experiences", num: "04", tag: "Pro & Stages" },
-  { name: "Projets", href: "#projets", num: "05", tag: "Réalisations" },
-  { name: "Formation", href: "#formation", num: "06", tag: "Diplômes" },
-  { name: "Certifications", href: "#certifications", num: "07", tag: "Accréditations" },
-  { name: "Engagements", href: "#activites", num: "08", tag: "Leadership" },
-  { name: "Contact", href: "#contact", num: "09", tag: "Échangeons" },
+  { name: { fr: "Aperçu", en: "Overview" }, href: "#hero", num: "01", tag: { fr: "Introduction", en: "Introduction" } },
+  { name: { fr: "Profil", en: "Profile" }, href: "#profile", num: "02", tag: { fr: "À propos", en: "About" } },
+  { name: { fr: "Parcours", en: "Timeline" }, href: "#timeline", num: "03", tag: { fr: "Évolution", en: "Journey" } },
+  { name: { fr: "Expériences", en: "Experience" }, href: "#experiences", num: "04", tag: { fr: "Pro & Stages", en: "Work & Internships" } },
+  { name: { fr: "Projets", en: "Projects" }, href: "#projets", num: "05", tag: { fr: "Réalisations", en: "Selected Work" } },
+  { name: { fr: "Formation", en: "Education" }, href: "#formation", num: "06", tag: { fr: "Diplômes", en: "Degrees" } },
+  { name: { fr: "Certifications", en: "Certifications" }, href: "#certifications", num: "07", tag: { fr: "Accréditations", en: "Credentials" } },
+  { name: { fr: "Engagements", en: "Leadership" }, href: "#activites", num: "08", tag: { fr: "Leadership", en: "Activities" } },
+  { name: { fr: "Contact", en: "Contact" }, href: "#contact", num: "09", tag: { fr: "Échangeons", en: "Get in touch" } },
 ];
 
 export function FullScreenMobileNavigation({
@@ -24,6 +26,7 @@ export function FullScreenMobileNavigation({
   isOpen: boolean;
   onClose: () => void;
 }) {
+  const { lang } = useLanguage();
   // Lock background scroll when open
   useEffect(() => {
     if (isOpen) {
@@ -71,11 +74,12 @@ export function FullScreenMobileNavigation({
             </div>
 
             <div className="flex items-center gap-3">
+              <LanguageToggle variant="surface" />
               <ThemeToggle />
               <button
                 type="button"
                 onClick={onClose}
-                aria-label="Fermer le menu"
+                aria-label={lang === "fr" ? "Fermer le menu" : "Close menu"}
                 className="w-10 h-10 rounded-full border border-border flex items-center justify-center text-foreground hover:bg-muted transition-colors active:scale-90"
               >
                 <X className="w-5 h-5" />
@@ -87,7 +91,7 @@ export function FullScreenMobileNavigation({
           <nav className="my-auto py-6 flex flex-col space-y-1 sm:space-y-2">
             {portfolioNavItems.map((item, idx) => (
               <motion.div
-                key={item.name}
+                key={item.href}
                 initial={{ opacity: 0, y: 35, filter: "blur(6px)" }}
                 animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
                 exit={{ opacity: 0, y: 15 }}
@@ -120,13 +124,13 @@ export function FullScreenMobileNavigation({
                       {item.num}
                     </span>
                     <span className="text-2xl sm:text-4xl font-semibold tracking-tight text-foreground group-hover:translate-x-2 transition-transform duration-200">
-                      {item.name}
+                      {item.name[lang]}
                     </span>
                   </div>
 
                   <div className="flex items-center gap-2">
                     <span className="hidden sm:inline-block text-xs font-mono text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity">
-                      {item.tag}
+                      {item.tag[lang]}
                     </span>
                     <ArrowUpRight className="w-4 h-4 text-muted-foreground opacity-40 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
                   </div>
@@ -143,8 +147,12 @@ export function FullScreenMobileNavigation({
             className="w-full pt-5 border-t border-border/70 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs sm:text-sm text-muted-foreground"
           >
             <div>
-              <span>Stage PFE 6 mois • </span>
-              <span className="text-foreground font-medium">Mobilité totale en France (Fév – Mars 2027)</span>
+              <span>{lang === "fr" ? "Stage PFE 6 mois • " : "6-month PFE Internship • "}</span>
+              <span className="text-foreground font-medium">
+                {lang === "fr"
+                  ? "Mobilité totale en France (Fév – Mars 2027)"
+                  : "Full mobility across France (Feb – Mar 2027)"}
+              </span>
             </div>
             <a
               href="mailto:faycallahri999@gmail.com"

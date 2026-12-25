@@ -3,9 +3,12 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
-import { certificationsData } from './certifications.data';
+import { getCertificationsData } from './certifications.data';
+import { useLanguage } from '@/components/language-provider';
 
 export function Certifications() {
+  const { lang } = useLanguage();
+  const certificationsData = getCertificationsData(lang);
   return (
     <section
       id="certifications"

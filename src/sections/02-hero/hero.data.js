@@ -14,6 +14,7 @@ export const heroData = {
   ],
   teaser: "Étudiant ingénieur à l’IGA Casablanca, filière Développement Logiciel et Technologies de l’Information, orienté full-stack, intelligence artificielle et automatisation.",
   subTeaser: "En recherche active d’un stage PFE de 6 mois à partir de février/mars 2027.",
+  
   readMoreLabel: "Read More",
   readMoreHref: "#profile",
   portraitSrc: "/images/faycal-cutout.png",

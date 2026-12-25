@@ -3,6 +3,8 @@
 import React from "react";
 import Timeline, { TimelineItemProps } from "@/components/ui/timeline-01-utils/timeline";
 import { motion } from "framer-motion";
+import { useLanguage } from "@/components/language-provider";
+import { getActivitesData } from "@/sections/09-activites-parascolaires/activites.data";
 
 export const timelineData: TimelineItemProps[] = [
   {
@@ -36,6 +38,8 @@ export const timelineData: TimelineItemProps[] = [
 ];
 
 const TimelineBlock01 = () => {
+  const { lang } = useLanguage();
+  const activitesData = getActivitesData(lang);
   return (
     <section id="activites" aria-label="Engagement et activités parascolaires" className="overflow-hidden bg-background text-foreground select-none">
       <div className="max-w-7xl mx-auto px-4 md:px-8 lg:px-16">
@@ -49,17 +53,17 @@ const TimelineBlock01 = () => {
             className="max-w-2xl space-y-2.5"
           >
             <h2 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tighter leading-none text-foreground font-sans">
-              Engagement.
+              {activitesData.title}
             </h2>
             <p className="text-sm sm:text-base text-muted-foreground leading-relaxed font-sans">
-              Initiatives associatives, leadership d&apos;équipes, compétitions d&apos;innovation et actions solidaires sur le terrain.
+              {activitesData.subtitle}
             </p>
           </motion.div>
         </div>
 
         {/* Timeline Body: Exact 21st.dev / ShadcnSpace grid structure */}
         <div className="md:border-x border-r border-border">
-          <Timeline items={timelineData} />
+          <Timeline items={activitesData.activities as TimelineItemProps[]} />
         </div>
 
         {/* Bottom Border Spacer */}

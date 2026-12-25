@@ -3,14 +3,15 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowLeft, ChevronLeft, ChevronRight } from 'lucide-react';
-import { projetsData } from './projets.data';
+import { getProjetsData } from './projets.data';
+import { useLanguage } from '@/components/language-provider';
 
 const isVideoUrl = (url) => {
   if (typeof url !== 'string') return false;
   return /\.(mp4|webm|mov|mkv|ogg)$/i.test(url);
 };
 
-function ProjectDocumentation({ project }) {
+function ProjectDocumentation({ project, lang }) {
   if (!project) return null;
 
   return (
@@ -88,7 +89,7 @@ function ProjectDocumentation({ project }) {
       {project.value && (
         <div className="border-l-2 border-neutral-300 dark:border-neutral-700 pl-3.5 py-1 mt-1">
           <span className="block text-[11px] font-semibold uppercase tracking-wider text-neutral-400 dark:text-neutral-500 mb-1">
-            Impact &amp; valeur ajoutée
+            {lang === 'fr' ? 'Impact & valeur ajoutée' : 'Impact & Added Value'}
           </span>
           <p className="text-xs sm:text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed italic">
             « {project.value} »
@@ -100,6 +101,8 @@ function ProjectDocumentation({ project }) {
 }
 
 export function ProjetsAcademiques() {
+  const { lang } = useLanguage();
+  const projetsData = getProjetsData(lang);
   const [activeIndex, setActiveIndex] = useState(0);
   const [selectedProject, setSelectedProject] = useState(null);
   const [activeImageIndex, setActiveImageIndex] = useState(0);
@@ -502,7 +505,7 @@ export function ProjetsAcademiques() {
 
                   {/* YouTube-like Info Below Video */}
                   <div className="px-1 text-left pb-8">
-                    <ProjectDocumentation project={selectedProject} />
+                    <ProjectDocumentation project={selectedProject} lang={lang} />
                   </div>
                 </div>
               ) : (
@@ -576,7 +579,7 @@ export function ProjetsAcademiques() {
                   {/* DROITE (30% PC / Tablette) : LES DÉTAILS
                       LE SCROLL EST RÉSERVÉ UNIQUEMENT À CETTE PARTIE DROITE */}
                   <div className="w-full text-left md:max-h-[74vh] md:overflow-y-auto md:pr-4 no-scrollbar pb-8">
-                    <ProjectDocumentation project={selectedProject} />
+                    <ProjectDocumentation project={selectedProject} lang={lang} />
                   </div>
                 </div>
               )}

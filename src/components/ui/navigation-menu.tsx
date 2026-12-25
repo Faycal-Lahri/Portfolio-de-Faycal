@@ -5,17 +5,19 @@ import { motion, useScroll, useMotionValueEvent, type Variants } from "framer-mo
 import { Menu } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { ThemeToggle } from "./theme-toggle";
+import { LanguageToggle } from "./language-toggle";
+import { useLanguage } from "@/components/language-provider";
 import { FullScreenMobileNavigation } from "./sterling-gate-kinetic-navigation";
 
 const navItems = [
-  { name: "Aperçu", href: "#hero" },
-  { name: "Profil", href: "#profile" },
-  { name: "Parcours", href: "#timeline" },
-  { name: "Expériences", href: "#experiences" },
-  { name: "Projets", href: "#projets" },
-  { name: "Formation", href: "#formation" },
-  { name: "Certifications", href: "#certifications" },
-  { name: "Contact", href: "#contact" },
+  { name: { fr: "Aperçu", en: "Overview" }, href: "#hero" },
+  { name: { fr: "Profil", en: "Profile" }, href: "#profile" },
+  { name: { fr: "Parcours", en: "Timeline" }, href: "#timeline" },
+  { name: { fr: "Expériences", en: "Experience" }, href: "#experiences" },
+  { name: { fr: "Projets", en: "Projects" }, href: "#projets" },
+  { name: { fr: "Formation", en: "Education" }, href: "#formation" },
+  { name: { fr: "Certifications", en: "Certifications" }, href: "#certifications" },
+  { name: { fr: "Contact", en: "Contact" }, href: "#contact" },
 ];
 
 const containerVariants: Variants = {
@@ -71,6 +73,7 @@ const collapsedLabelVariants: Variants = {
 };
 
 export function AnimatedNavFramer() {
+  const { lang } = useLanguage();
   const [isExpanded, setExpanded] = React.useState(true);
   const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
   const navContainerRef = React.useRef<HTMLDivElement>(null);
@@ -148,6 +151,8 @@ export function AnimatedNavFramer() {
           <span className="w-[1px] h-4 bg-white/20 dark:bg-black/20" aria-hidden="true" />
 
           <ThemeToggle className="border-0 bg-transparent hover:bg-transparent shadow-none text-white dark:text-neutral-900" />
+
+          <LanguageToggle variant="navbar" />
         </div>
       </div>
 
@@ -183,7 +188,7 @@ export function AnimatedNavFramer() {
           >
             {navItems.map((item) => (
               <motion.a
-                key={item.name}
+                key={item.href}
                 href={item.href}
                 variants={itemVariants}
                 onClick={(e) => {
@@ -202,13 +207,14 @@ export function AnimatedNavFramer() {
                 }}
                 className="text-xs lg:text-[13px] font-medium text-neutral-400 hover:text-white dark:text-neutral-600 dark:hover:text-black transition-colors px-3 py-1.5 rounded-full hover:bg-white/10 dark:hover:bg-black/10"
               >
-                {item.name}
+                {item.name[lang]}
               </motion.a>
             ))}
 
-            {/* Theme Toggle Button inside navbar */}
-            <motion.div variants={itemVariants} className="flex items-center pr-1 pl-1">
+            {/* Theme & Language Toggle Buttons inside navbar */}
+            <motion.div variants={itemVariants} className="flex items-center gap-1.5 pr-1 pl-1">
               <ThemeToggle className="text-white hover:bg-white/15 dark:text-neutral-900 dark:hover:bg-black/10 border-0 bg-transparent shadow-none" />
+              <LanguageToggle variant="navbar" />
             </motion.div>
           </motion.div>
 

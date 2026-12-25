@@ -1,5 +1,6 @@
 import './globals.css';
 import { ThemeProvider } from '@/components/theme-provider';
+import { LanguageProvider } from '@/components/language-provider';
 import { Analytics } from '@vercel/analytics/next';
 import { CleanUrl } from '@/components/clean-url';
 import { ContentProtection } from '@/components/content-protection';
@@ -42,10 +43,12 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange={false}
         >
-          <ContentProtection />
-          <CleanUrl />
-          {children}
-          <Analytics />
+          <LanguageProvider>
+            <ContentProtection />
+            <CleanUrl />
+            {children}
+            <Analytics />
+          </LanguageProvider>
         </ThemeProvider>
       </body>
     </html>

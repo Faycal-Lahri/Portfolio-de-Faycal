@@ -3,9 +3,12 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import ScrollTimeline from '@/components/ui/scroll-timeline';
-import { experiencesData } from './experiences.data';
+import { getExperiencesData } from './experiences.data';
+import { useLanguage } from '@/components/language-provider';
 
 export function Experiences() {
+  const { lang } = useLanguage();
+  const experiencesData = getExperiencesData(lang);
   return (
     <section
       id="experiences"
